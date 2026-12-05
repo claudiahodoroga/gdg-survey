@@ -518,6 +518,29 @@
       color: #FFF;
     }
 
+    .avail-btn {
+      border: 1.5px solid var(--ink);
+      background: var(--surface-subtle);
+      border-radius: 9px;
+      padding: 6px 10px;
+      font-size: 11.5px;
+      font-weight: 800;
+      font-family: inherit;
+      cursor: pointer;
+      color: var(--ink);
+      transition: all 0.12s ease;
+    }
+
+    .avail-btn:hover { background: #FFF; }
+    .avail-btn.active-high { background: var(--g-green); color: #FFF; }
+    .avail-btn.active-med { background: var(--g-yellow); color: var(--ink); }
+    .avail-btn.active-low { background: var(--g-red); color: #FFF; }
+
+    .energy-row.is-med {
+      background: #FEFCE8;
+      box-shadow: 0 3px 0 var(--g-yellow);
+    }
+
     /* Rank / Sort Cards */
     .rank-list {
       display: flex;
@@ -1089,6 +1112,9 @@
         teamClosingNote: "Thank you for helping build GDG Girona this year. I'll review everything carefully before we kick off our 2027 planning!",
         energyUp: "Energizes",
         energyDown: "Drains",
+        availHigh: "High",
+        availMed: "Moderate",
+        availLow: "Busy",
         eventFeedbackPrompt: "One thing that worked well & one thing you'd change if we repeat it:",
         eventFeedbackPlaceholder: "Worked well: ... / Would change: ...",
 
@@ -1125,18 +1151,21 @@
 
         // Team Mode (Internal 2027 Check-in)
         teamModePill: "Equipo Interno • Planificación 2027",
-        teamWelcomeTitle: "GDG Girona — Check-in del Equipo",
+        teamWelcomeTitle: "GDG Girona. Check-in del Equipo",
         teamWelcomeDesc: "Esto no es una evaluación: es un formulario breve para saber cómo facilitarte el trabajo y apoyar lo que te apetezca hacer en 2027. Puedes ser tan breve o detallado/a como quieras.",
         teamPrivacyNote: "Totalmente confidencial: las respuestas solo las leeré yo (Claudia) para organizar 2027 y ver qué recursos mover por cada uno.",
         teamNameLabel: "Tu nombre o alias (opcional — déjalo en blanco si prefieres que sea anónimo)",
-        teamNamePlaceholder: "O déjalo vacío...",
-        teamStartBtn: "Empezar Check-in →",
+        teamNamePlaceholder: "Ej. Claudia, o déjalo vacío...",
+        teamStartBtn: "Empezar Check-in",
         stagesTeam: ["1. Tu Estilo", "2. Balance 2026", "3. 2027 y Tú", "4. Eventos"],
         finishBtnTeam: "Enviar a Claudia ✨",
         resultBadgeTeam: "Enviado • Solo lo leerá Claudia",
         teamClosingNote: "¡Gracias por todo el curro este año! Lo leeré con calma para preparar el arranque de 2027.",
         energyUp: "Me da energía",
         energyDown: "Me drena",
+        availHigh: "Alta",
+        availMed: "Puntual",
+        availLow: "Topado/a",
         eventFeedbackPrompt: "Una cosa que funcionó bien y una que cambiarías si lo repitiéramos:",
         eventFeedbackPlaceholder: "Funcionó bien: ... / Cambiaría: ...",
 
@@ -1173,11 +1202,11 @@
 
         // Team Mode (Internal 2027 Check-in)
         teamModePill: "Equip Intern • Planificació 2027",
-        teamWelcomeTitle: "GDG Girona — Check-in de l'Equip",
+        teamWelcomeTitle: "GDG Girona. Check-in de l'Equip",
         teamWelcomeDesc: "Això no és una avaluació: és un formulari breu per saber com facilitar-te la feina i donar suport al que et vingui de gust fer el 2027. Pots ser tan breu o detallat/da com vulguis.",
         teamPrivacyNote: "Totalment confidencial: les respostes només les llegiré jo (Claudia) per organitzar el 2027 i veure quins recursos moure per cadascú.",
         teamNameLabel: "El teu nom o àlies (opcional — deixa-ho en blanc si prefereixes que sigui anònim)",
-        teamNamePlaceholder: "Ex. Marc, o deixa-ho buit...",
+        teamNamePlaceholder: "Ex. Claudia, o deixa-ho buit...",
         teamStartBtn: "Començar Check-in →",
         stagesTeam: ["1. El teu estil", "2. Balanç 2026", "3. 2027 i Tu", "4. Esdeveniments"],
         finishBtnTeam: "Enviar a la Claudia ✨",
@@ -1185,6 +1214,9 @@
         teamClosingNote: "Gràcies per tota la feina d'aquest any! Ho llegiré amb calma per preparar l'arrencada del 2027.",
         energyUp: "Em dona energia",
         energyDown: "Em drena",
+        availHigh: "Alta",
+        availMed: "Puntual",
+        availLow: "Ocupat/da",
         eventFeedbackPrompt: "Una cosa que va funcionar bé i una que canviaries si el repetíssim:",
         eventFeedbackPlaceholder: "Va funcionar bé: ... / Canviaria: ...",
 
@@ -1392,6 +1424,80 @@
         }
       },
       {
+        id: "team_cadence_2027",
+        stage: 1,
+        type: "multi",
+        eyebrow: { en: "Block 2 • 2027 Cadence", es: "Bloque 2 • Ritmo 2027", ca: "Bloc 2 • Ritme 2027" },
+        title: {
+          en: "To keep everyone aligned in 2027 without forcing awkward schedules, what rhythm works best for you?",
+          es: "Para mantenernos al día en 2027 sin cuadrar horarios imposibles, ¿qué formato de seguimiento te encaja mejor?",
+          ca: "Per mantenir-nos al dia el 2027 sense quadrar horaris impossibles, quin format de seguiment t'encaixa millor?"
+        },
+        subtitle: {
+          en: "Pick all that you'd genuinely find useful.",
+          es: "Marca las opciones que realmente te resultarían útiles.",
+          ca: "Marca les opcions que realment et resultarien útils."
+        },
+        options: [
+          {
+            value: "Recurring team newsletter",
+            emoji: "📰",
+            label: {
+              en: "Recurring team newsletter",
+              es: "Newsletter interna periódica",
+              ca: "Newsletter interna periòdica"
+            },
+            desc: {
+              en: "A concise summary with key updates, dates, and open tasks",
+              es: "Un resumen breve con novedades clave, fechas y tareas abiertas",
+              ca: "Un resum breu amb novetats clau, dates i tasques obertes"
+            }
+          },
+          {
+            value: "Optional drop-in online check-in every 2 weeks",
+            emoji: "💻",
+            label: {
+              en: "Optional online check-in every 2 weeks",
+              es: "Check-in online opcional cada 2 semanas",
+              ca: "Check-in online opcional cada 2 setmanes"
+            },
+            desc: {
+              en: "Fixed day/time—join if you're free to chat, zero pressure if you can't",
+              es: "Día fijo; te conectas si puedes para charlar un rato, y si no puedes no pasa nada",
+              ca: "Dia fix; et connectes si pots per xerrar una estona, i si no pots no passa res"
+            }
+          },
+          {
+            value: "Optional drop-in online check-in every 3–4 weeks",
+            emoji: "🗓️",
+            label: {
+              en: "Optional online check-in every 3–4 weeks",
+              es: "Check-in online opcional cada 3–4 semanas",
+              ca: "Check-in online opcional cada 3–4 setmanes"
+            },
+            desc: {
+              en: "Lighter monthly drop-in pulse",
+              es: "Un punto de encuentro más espaciado al mes",
+              ca: "Un punt de trobada més espaiat al mes"
+            }
+          },
+          {
+            value: "Async only (clear tasks & chat)",
+            emoji: "⚡",
+            label: {
+              en: "Mostly async—just clear tasks and deadlines",
+              es: "Todo asíncrono—solo tareas claras y fechas límite",
+              ca: "Tot asíncron—només tasques clares i dates límit"
+            },
+            desc: {
+              en: "Prefer avoiding recurring calls",
+              es: "Prefiero evitar reuniones recurrentes",
+              ca: "Prefereixo evitar reunions recurrents"
+            }
+          }
+        ]
+      },
+      {
         id: "doubts_or_regrets_2026",
         stage: 1,
         type: "textarea",
@@ -1463,6 +1569,59 @@
         ]
       },
       {
+        id: "comfort_zone_stretch",
+        stage: 2,
+        type: "multi",
+        eyebrow: { en: "Block 3 • Stretch Goals", es: "Bloque 3 • Nuevos Retos", ca: "Bloc 3 • Nous Reptes" },
+        title: {
+          en: "Is there anything outside your usual comfort zone you'd secretly like to try in 2027 if you had backup?",
+          es: "¿Hay algo fuera de tu zona de confort habitual que te gustaría probar en 2027 si tuvieras apoyo?",
+          ca: "Hi ha alguna cosa fora de la teva zona de confort habitual que t'agradaria provar el 2027 si tinguessis suport?"
+        },
+        subtitle: {
+          en: "No pressure to run an event from scratch—just pick any area you'd be curious to dip your toes into.",
+          es: "Sin presión de montar un evento entero desde cero: marca cualquier área en la que te apetezca experimentar.",
+          ca: "Sense pressió de muntar un esdeveniment sencer des de zero: marca qualsevol àrea on et vingui de gust experimentar."
+        },
+        options: [
+          {
+            value: "Public speaking / presenting",
+            emoji: "🎤",
+            label: { en: "Public speaking or presenting", es: "Hablar en público o presentar", ca: "Parlar en públic o presentar" },
+            desc: { en: "Hosting an intro, moderating a Q&A, or giving a lightning talk", es: "Presentar un evento, moderar preguntas o dar una charla corta", ca: "Presentar un esdeveniment, moderar preguntes o fer una xerrada curta" }
+          },
+          {
+            value: "Sponsor & company relations",
+            emoji: "🤝",
+            label: { en: "Sponsor & company relations", es: "Relación con empresas y sponsors", ca: "Relació amb empreses i espònsors" },
+            desc: { en: "Reaching out to local companies, venues, or guest speakers", es: "Contactar con empresas locales, espacios o ponentes", ca: "Contactar amb empreses locals, espais o ponents" }
+          },
+          {
+            value: "Graphics, branding & social media",
+            emoji: "🎨",
+            label: { en: "Graphics, branding & social content", es: "Diseño gráfico, branding y redes", ca: "Disseny gràfic, brànding i xarxes" },
+            desc: { en: "Designing event visuals, posters, or short-form videos", es: "Crear carteles, creatividades o vídeos cortos", ca: "Crear cartells, creativitats o vídeos curts" }
+          },
+          {
+            value: "Event logistics & production",
+            emoji: "📦",
+            label: { en: "Event logistics & operations", es: "Logística y producción de eventos", ca: "Logística i producció d'esdeveniments" },
+            desc: { en: "Managing run-of-show, catering, check-in, or room setup", es: "Coordinar tiempos, catering, acreditaciones o montaje", ca: "Coordinar temps, càtering, acreditacions o muntatge" }
+          },
+          {
+            value: "Leading a technical workshop",
+            emoji: "💻",
+            label: { en: "Leading or co-leading a technical workshop", es: "Liderar o co-liderar un taller técnico", ca: "Liderar o co-liderar un taller tècnic" },
+            desc: { en: "Preparing a hands-on session on a tool or stack you enjoy", es: "Preparar una sesión práctica sobre una herramienta que te guste", ca: "Preparar una sessió pràctica sobre una eina que t'agradi" }
+          },
+          {
+            value: "Happy deepening my current strengths",
+            emoji: "✨",
+            label: { en: "Happy deepening what I already do", es: "Prefiero seguir profundizando en lo que ya hago bien", ca: "Prefereixo continuar aprofundint en el que ja faig bé" }
+          }
+        ]
+      },
+      {
         id: "support_to_mobilize",
         stage: 2,
         type: "multi",
@@ -1517,41 +1676,52 @@
         ]
       },
       {
-        id: "realistic_availability",
+        id: "projected_availability_2027",
         stage: 2,
-        type: "single",
-        autoAdvance: true,
-        eyebrow: { en: "Block 3 • Bandwidth", es: "Bloque 3 • Disponibilidad", ca: "Bloc 3 • Disponibilitat" },
+        type: "period_availability",
+        eyebrow: { en: "Block 3 • 2027 Horizon", es: "Bloque 3 • Disponibilidad 2027", ca: "Bloc 3 • Disponibilitat 2027" },
         title: {
-          en: "What does your realistic availability look like for 2027?",
-          es: "¿Cuál es tu disponibilidad realista para 2027?",
-          ca: "Quina és la teva disponibilitat realista per al 2027?"
+          en: "How do you project your availability across 2027?",
+          es: "¿Cómo proyectas tu disponibilidad a lo largo de 2027?",
+          ca: "Com projectes la teva disponibilitat al llarg del 2027?"
         },
         subtitle: {
-          en: "So we plan a calendar that matches everyone's real life.",
-          es: "Para calibrar el calendario sin quemar a nadie.",
-          ca: "Per calibrar el calendari sense cremar ningú."
+          en: "Everyone's year looks different (graduating, working, exams, speaking elsewhere)—tap what you expect for each stretch.",
+          es: "Cada uno tiene su propio calendario (graduación, trabajo, exámenes, charlas fuera)—marca cómo te ves en cada tramo.",
+          ca: "Cadascú té el seu propi calendari (graduació, feina, exàmens, xerrades fora)—marca com et veus a cada tram."
         },
-        options: [
+        periods: [
           {
-            value: "Light & punctual (specific events only)",
-            emoji: "⚡",
-            label: { en: "Light & punctual commitment", es: "Compromiso ligero y puntual", ca: "Compromís lleuger i puntual" },
-            desc: { en: "Helping out on specific event days", es: "Solo en eventos concretos", ca: "Només en esdeveniments concrets" }
+            value: "Q1 (Jan – Mar 2027)",
+            emoji: "❄️",
+            label: { en: "Q1 • Jan – Mar 2027", es: "Q1 • Ene – Mar 2027", ca: "Q1 • Gen – Mar 2027" }
           },
           {
-            value: "Steady few hours per month",
-            emoji: "🗓️",
-            label: { en: "Steady pace (a few hours a month)", es: "Ritmo estable de unas pocas horas al mes", ca: "Ritme estable d'unes poques hores al mes" },
-            desc: { en: "Consistent support throughout the semester", es: "Apoyo continuo durante el curso", ca: "Suport continu durant el curs" }
+            value: "Q2 (Apr – Jun 2027)",
+            emoji: "🌱",
+            label: { en: "Q2 • Apr – Jun 2027", es: "Q2 • Abr – Jun 2027", ca: "Q2 • Abr – Jun 2027" }
           },
           {
-            value: "Lead a specific block end-to-end",
-            emoji: "🚀",
-            label: { en: "Lead a specific block end-to-end", es: "Liderar un bloque específico de principio a fin", ca: "Liderar un bloc específic de principi a fi" },
-            desc: { en: "Owning an event, sponsorship track, or area", es: "Llevar las riendas de un evento o área concreta", ca: "Portar les regnes d'un esdeveniment o àrea concreta" }
+            value: "Q3 (Jul – Sep 2027)",
+            emoji: "☀️",
+            label: { en: "Q3 • Jul – Sep 2027", es: "Q3 • Jul – Sep 2027", ca: "Q3 • Jul – Set 2027" }
+          },
+          {
+            value: "Q4 (Oct – Dec 2027)",
+            emoji: "🍂",
+            label: { en: "Q4 • Oct – Dec 2027", es: "Q4 • Oct – Dic 2027", ca: "Q4 • Oct – Des 2027" }
           }
-        ]
+        ],
+        noteLabel: {
+          en: "Any specific 2027 milestones we should keep in mind? (Optional)",
+          es: "¿Algún hito o plan concreto en 2027 que debamos tener en cuenta? (Opcional)",
+          ca: "Algun esdeveniment o pla concret el 2027 que hàgim de tenir en compte? (Opcional)"
+        },
+        notePlaceholder: {
+          en: "e.g., Graduating in June, starting a new job, speaking at another conference...",
+          es: "Ej. Me gradúo en junio, empiezo curro nuevo, doy charlas en otros eventos...",
+          ca: "Ex. Em graduo al juny, començo feina nova, faig xerrades a altres esdeveniments..."
+        }
       },
 
       // BLOCK 4: DESGLOSE POR EVENTOS (TOTALMENTE OPCIONAL)
@@ -2060,9 +2230,12 @@
         comms_thermometer: [],
         real_frictions_2026: "",
         doubts_or_regrets_2026: "",
+        team_cadence_2027: [],
         goals_from_gdg: [],
+        comfort_zone_stretch: [],
         support_to_mobilize: [],
-        realistic_availability: "",
+        projected_availability_2027: {},
+        availability_context_2027: "",
         selected_events_2026: [],
         event_notes_2026: {},
 
@@ -2111,7 +2284,8 @@
     function computeArchetype(ans, lang, mode) {
       if (mode === "team") {
         const pref = ans.task_preference || "";
-        const avail = ans.realistic_availability || "";
+        const availValues = Object.values(ans.projected_availability_2027 || {});
+        const hasHighAvail = availValues.includes("high");
         const goals = ans.goals_from_gdg || [];
 
         const teamProfiles = {
@@ -2170,7 +2344,7 @@
         };
 
         let key = "explorer";
-        if (avail.startsWith("Lead a specific") || pref === "Open goal with full autonomy") {
+        if (hasHighAvail || pref === "Open goal with full autonomy") {
           key = "owner";
         } else if (pref === "Working in pairs or a small block" || goals.includes("Community without career pressure")) {
           key = "connector";
@@ -2656,6 +2830,29 @@
             </div>
           `;
         }).join("") + `</div>`;
+      } else if (q.type === "period_availability") {
+        const pMap = state.answers.projected_availability_2027 || {};
+        bodyHTML = `<div class="energy-list">` + q.periods.map(p => {
+          const st = pMap[p.value] || "";
+          const rowCls = st === "high" ? "is-energizing" : (st === "med" ? "is-med" : (st === "low" ? "is-draining" : ""));
+          return `
+            <div class="energy-row ${rowCls}">
+              <div class="energy-info">
+                <span class="option-emoji">${p.emoji}</span>
+                <span class="energy-label">${p.label[lang]}</span>
+              </div>
+              <div class="energy-toggles">
+                <button type="button" class="avail-btn ${st === "high" ? "active-high" : ""}" data-period="${p.value}" data-lvl="high">🟢 ${t.availHigh}</button>
+                <button type="button" class="avail-btn ${st === "med" ? "active-med" : ""}" data-period="${p.value}" data-lvl="med">🟡 ${t.availMed}</button>
+                <button type="button" class="avail-btn ${st === "low" ? "active-low" : ""}" data-period="${p.value}" data-lvl="low">🔴 ${t.availLow}</button>
+              </div>
+            </div>
+          `;
+        }).join("") + `</div>
+        <div style="margin-top: 16px;">
+          <label class="demo-label" for="avail-context-input">${q.noteLabel[lang]}</label>
+          <input type="text" class="text-input" id="avail-context-input" placeholder="${q.notePlaceholder[lang]}" value="${state.answers.availability_context_2027 || ""}" />
+        </div>`;
       } else if (q.type === "textarea") {
         const val = state.answers[q.id] || "";
         bodyHTML = `
@@ -2823,6 +3020,27 @@
             render();
           });
         });
+      } else if (q.type === "period_availability") {
+        document.querySelectorAll(".avail-btn").forEach(btn => {
+          btn.addEventListener("click", () => {
+            const per = btn.getAttribute("data-period");
+            const lvl = btn.getAttribute("data-lvl");
+            const map = { ...(state.answers.projected_availability_2027 || {}) };
+            if (map[per] === lvl) {
+              delete map[per];
+            } else {
+              map[per] = lvl;
+            }
+            state.answers.projected_availability_2027 = map;
+            render();
+          });
+        });
+        const ctxInp = document.getElementById("avail-context-input");
+        if (ctxInp) {
+          ctxInp.addEventListener("input", (e) => {
+            state.answers.availability_context_2027 = e.target.value;
+          });
+        }
       } else if (q.type === "textarea") {
         const ta = document.getElementById("q-textarea");
         if (ta) {
@@ -2923,11 +3141,14 @@
             task_preference: a.task_preference,
             energy_map: a.energy_map,
             comms_thermometer: a.comms_thermometer,
+            team_cadence_2027: a.team_cadence_2027,
             real_frictions_2026: a.real_frictions_2026,
             doubts_or_regrets_2026: a.doubts_or_regrets_2026,
             goals_from_gdg: a.goals_from_gdg,
+            comfort_zone_stretch: a.comfort_zone_stretch,
             support_to_mobilize: a.support_to_mobilize,
-            realistic_availability: a.realistic_availability,
+            projected_availability_2027: a.projected_availability_2027,
+            availability_context_2027: a.availability_context_2027,
             selected_events_2026: a.selected_events_2026,
             event_notes_2026: a.event_notes_2026
           }
