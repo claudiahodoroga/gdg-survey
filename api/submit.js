@@ -11,17 +11,20 @@ export default async function handler(req, res) {
   }
 
   try {
-    const { submittedAt, language, archetype, answers } = req.body || {};
+    const { mode, submittedAt, language, archetype, answers } = req.body || {};
 
     if (!answers || typeof answers !== "object") {
       return res.status(400).json({ error: "Invalid payload" });
     }
 
-    if (JSON.stringify(answers).length > 15000) {
+    if (JSON.stringify(answers).length > 20000) {
       return res.status(413).json({ error: "Payload too large" });
     }
 
-    const response = await fetch(`${supabaseUrl}/rest/v1/gdg_girona_responses`, {
+    // Route internal team responses to gdg_girona_team_2027, attendee responses to gdg_girona_responses
+    const tableName = mode === "team" ? "gdg_girona_team_2027" : "gdg_girona_responses";
+
+    const response = await fetch(`${supabaseUrl}/rest/v1/${tableName}`, {
       method: "POST",
       headers: {
         "apikey": supabaseKey,
@@ -31,7 +34,7 @@ export default async function handler(req, res) {
       },
       body: JSON.stringify({
         submitted_at: submittedAt || new Date().toISOString(),
-        language: language || "en",
+        language: language || "es",
         archetype: archetype || null,
         answers
       })
@@ -42,7 +45,7 @@ export default async function handler(req, res) {
       return res.status(response.status).json({ error: errorText });
     }
 
-    return res.status(200).json({ ok: true });
+    return res.status(200).json({ ok: true, table: tableName });
   } catch (err) {
     return res.status(500).json({ error: err.message });
   }
